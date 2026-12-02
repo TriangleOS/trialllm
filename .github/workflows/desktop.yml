@@ -54,7 +54,9 @@ jobs:
           retention-days: 30
 
   publish:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Publishes whatever built. GitHub's Mac (Apple silicon) machines are sometimes short and the Mac job is
+    # dropped; then the Windows and Linux files are updated and the previous Mac file stays until the next run.
+    if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -67,7 +69,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           ls -lh out
-          gh release delete desktop-latest --yes --cleanup-tag || true
-          gh release create desktop-latest out/* --prerelease --target "${{ github.sha }}" \
-            --title "Triangle LLM desktop test build" \
-            --notes "Test build from ${{ github.sha }}. Not code-signed: Windows may show 'Windows protected your PC' (More info, Run anyway); on a Mac, right-click the app and choose Open the first time. The app downloads a model once and then runs fully offline."
+          if [ -z "$(ls out 2>/dev/null)" ]; then echo "::error::No installers built."; exit 1; fi
+          gh release view desktop-latest >/dev/null 2>&1 || gh release create desktop-latest --prerelease \
+            --target "${{ github.sha }}" --title "Triangle LLM desktop test build" --notes "Test build."
+          gh release upload desktop-latest out/* --clobber
+          gh release edit desktop-latest --prerelease --title "Triangle LLM desktop test build" \
+            --notes "Updated from ${{ github.sha }} (files are replaced as each platform builds). Not code-signed: Windows may show 'Windows protected your PC' (More info, Run anyway); on a Mac, right-click the app and choose Open the first time. The app downloads a model once and then runs fully offline."
