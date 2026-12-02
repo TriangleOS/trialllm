@@ -98,10 +98,10 @@ api.onProgress(({ id, done, total }) => {
 async function loadModel(m) {
   busy = true;
   setChatEnabled(false);
-  status(`Loading ${m.name}...`);
+  status("Starting...");
   try {
     const { gpu } = await api.load(m.id);
-    status(`${m.name} ready${gpu ? ` (using your ${gpu} graphics)` : " (using the processor)"}.`);
+    status(`Ready${gpu ? ` (using your ${gpu} graphics)` : " (using the processor)"}.`);
     setChatEnabled(true);
     $("models").classList.add("collapsed");
     $("input").focus();
@@ -150,6 +150,7 @@ $("toggle-models").onclick = () => $("models").classList.toggle("collapsed");
 
 (async () => {
   const info = await api.info();
+  $("credits").textContent = info.credits;
   $("web-link").href = info.webUrl;
   $("web-link").textContent = info.webUrl.replace(/^https:\/\//, "");
   await renderModels();

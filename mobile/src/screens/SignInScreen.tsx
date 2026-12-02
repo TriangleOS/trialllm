@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
   body: { color: colors.muted, marginBottom: 24 },
   apple: { height: 48, marginBottom: 12 },
   button: { backgroundColor: colors.accent, padding: 14, borderRadius: 8, alignItems: "center" },
-  buttonText: { color: "#fff", fontWeight: "600" },
+  buttonText: { color: "#04121c", fontWeight: "700" },
   error: { color: colors.error, marginTop: 12 },
   notice: { color: colors.muted, fontSize: 11, marginTop: 32, textAlign: "center" },
 });

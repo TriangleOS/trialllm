@@ -21,7 +21,7 @@ describe("on-device model list", () => {
   });
 
   it("never lets a stand-in claim to be Triangle LLM", () => {
-    for (const m of STAND_IN_MODELS) expect(systemPrompt(m)).toContain("You are not Triangle LLM");
+    for (const m of STAND_IN_MODELS) expect(systemPrompt(m)).toContain("not Triangle LLM itself");
   });
 
   it("keeps the newest turns within the character budget", () => {

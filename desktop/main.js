@@ -7,7 +7,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
-import { deviceModels, safeFileName, systemPrompt } from "./models.js";
+import { deviceModels, OPEN_MODEL_CREDITS, safeFileName, systemPrompt } from "./models.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const config = (() => {
@@ -119,7 +119,7 @@ function createWindow() {
     minHeight: 500,
     title: "Triangle LLM",
     icon: join(here, "build", "icon.png"),
-    backgroundColor: "#0b1f2a",
+    backgroundColor: "#080a0c",
     webPreferences: {
       preload: join(here, "preload.cjs"),
       contextIsolation: true,
@@ -155,7 +155,7 @@ ipcMain.handle("new-chat", async () => {
   if (s) s.resetChatHistory?.();
   return true;
 });
-ipcMain.handle("info", () => ({ version: app.getVersion(), webUrl: config.webUrl || "https://triangleos.com/models" }));
+ipcMain.handle("info", () => ({ version: app.getVersion(), webUrl: config.webUrl || "https://triangleos.com/models", credits: OPEN_MODEL_CREDITS }));
 
 app.whenReady().then(createWindow);
 app.on("window-all-closed", async () => {

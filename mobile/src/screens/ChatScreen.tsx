@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
   inputRow: { flexDirection: "row", marginTop: 8 },
   input: { flex: 1, backgroundColor: colors.panel, color: colors.text, padding: 10, borderRadius: 8, maxHeight: 120 },
   send: { marginLeft: 8, backgroundColor: colors.accent, paddingHorizontal: 16, justifyContent: "center", borderRadius: 8 },
-  sendText: { color: "#fff", fontWeight: "600" },
+  sendText: { color: "#04121c", fontWeight: "700" },
   error: { color: colors.error, marginVertical: 4 },
   notice: { color: colors.muted, fontSize: 10, marginTop: 6, textAlign: "center" },
 });

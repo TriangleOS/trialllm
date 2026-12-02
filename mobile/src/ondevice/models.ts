@@ -1,7 +1,8 @@
 /**
  * Models the app can download and run on the phone (llama.cpp GGUF files).
  *
- * Until Triangle LLM v1 passes its hold-out test and its GGUF is published, the app runs the
+ * The app shows these by size only ("Fast", "Smarter"); credits for the open models are on the About line
+ * (OPEN_MODEL_CREDITS), as their Apache-2.0 licence asks. Until Triangle LLM v1's GGUF is published, the app runs the
  * same stand-in models as llm.triangleos.com/device: Qwen3 0.6B and 1.7B (Alibaba, Apache-2.0),
  * 4-bit quantised by Unsloth. When EXPO_PUBLIC_TRIANGLE_GGUF_REPO and EXPO_PUBLIC_TRIANGLE_GGUF_FILE
  * are set at build time, Triangle LLM is added to the list and becomes the default.
@@ -25,8 +26,8 @@ const hf = (repo: string, file: string) =>
 export const STAND_IN_MODELS: DeviceModel[] = [
   {
     id: "qwen3-0.6b-q4",
-    name: "Qwen3 0.6B (small, fastest)",
-    note: "Stand-in until Triangle LLM v1 is published. Made by Alibaba (Apache-2.0). Best on phones with 4 GB RAM.",
+    name: "Fast",
+    note: "Quick answers. Best on phones with 4 GB of memory.",
     url: hf("unsloth/Qwen3-0.6B-GGUF", "Qwen3-0.6B-Q4_K_M.gguf"),
     fileName: "Qwen3-0.6B-Q4_K_M.gguf",
     bytes: 396705472,
@@ -34,8 +35,8 @@ export const STAND_IN_MODELS: DeviceModel[] = [
   },
   {
     id: "qwen3-1.7b-q4",
-    name: "Qwen3 1.7B (better answers)",
-    note: "Stand-in until Triangle LLM v1 is published. Made by Alibaba (Apache-2.0). Needs about 6 GB RAM.",
+    name: "Smarter",
+    note: "Better answers. Needs about 6 GB of memory.",
     url: hf("unsloth/Qwen3-1.7B-GGUF", "Qwen3-1.7B-Q4_K_M.gguf"),
     fileName: "Qwen3-1.7B-Q4_K_M.gguf",
     bytes: 1107409472,
@@ -53,7 +54,7 @@ export function triangleModel(env: Record<string, string | undefined> = process.
   return {
     id: "triangle-llm",
     name: "Triangle LLM",
-    note: "TriangleOS's model, fine-tuned from Qwen3 (Alibaba, Apache-2.0). Runs fully on this phone.",
+    note: "TriangleOS's own model. Runs fully on this phone.",
     url: hf(repo, file),
     fileName: file,
     approxMb: Number.isFinite(mb) && mb > 0 ? mb : 0,
@@ -69,7 +70,7 @@ export function deviceModels(env?: Record<string, string | undefined>): DeviceMo
 export function systemPrompt(model: DeviceModel): string {
   const who = model.id === "triangle-llm"
     ? "You are Triangle LLM, a small model by TriangleOS (fine-tuned from Qwen3), running on the user's phone."
-    : `You are ${model.name.split(" (")[0]}, an open model made by Alibaba, running on the user's phone inside the Triangle LLM app by TriangleOS. You are not Triangle LLM.`;
+    : "You are the offline assistant in the Triangle LLM app by TriangleOS, running on the user's phone. You are an open model, not Triangle LLM itself.";
   return `${who} Answer briefly and plainly. If you don't know something, say so instead of guessing. Never invent facts, figures, people or quotes.`;
 }
 
@@ -84,3 +85,6 @@ export function trimHistory<T extends { content: string }>(messages: T[], maxCha
   }
   return out;
 }
+
+/** Shown once, small, under the model list: the open models' licence credit. */
+export const OPEN_MODEL_CREDITS = "Offline models: open Qwen3 models (Apache-2.0), quantised by Unsloth.";
