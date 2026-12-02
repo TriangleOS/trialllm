@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Triangle LLM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="../build/icon.png" alt="" class="logo">
+    <div>
+      <h1>Triangle LLM</h1>
+      <p class="sub">Runs on this computer. Nothing you type leaves it.</p>
+    </div>
+    <button id="toggle-models" class="ghost">Models</button>
+  </header>
+
+  <section id="models" aria-label="Models">
+    <p class="hint">Download a model once (use Wi-Fi), then chat offline.</p>
+    <ul id="model-list"></ul>
+  </section>
+
+  <main id="chat" aria-live="polite"></main>
+
+  <form id="composer">
+    <textarea id="input" rows="2" placeholder="Load a model to start" disabled></textarea>
+    <div class="actions">
+      <button type="button" id="new-chat" class="ghost">New chat</button>
+      <button type="button" id="stop" class="ghost" hidden>Stop</button>
+      <button type="submit" id="send" disabled>Send</button>
+    </div>
+  </form>
+
+  <footer>
+    <span id="status">No model loaded.</span>
+    <a id="web-link" href="https://triangleos.com/models" target="_blank" rel="noopener">triangleos.com/models</a>
+    <span>Finsec Associates Limited, trading as TriangleOS</span>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

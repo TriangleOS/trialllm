@@ -1,0 +1,96 @@
+{
+  "name": "triangle-llm-desktop",
+  "productName": "Triangle LLM",
+  "version": "0.1.0",
+  "description": "Triangle LLM desktop app by TriangleOS: chat with a model that runs on your own computer.",
+  "author": "Finsec Associates Limited, trading as TriangleOS",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TriangleOS/trialllm.git",
+    "directory": "desktop"
+  },
+  "private": true,
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "node scripts/write-config.mjs && electron .",
+    "test": "node --test test/models.test.js",
+    "dist": "node scripts/write-config.mjs && electron-builder --publish never"
+  },
+  "dependencies": {
+    "node-llama-cpp": "3.22.3"
+  },
+  "devDependencies": {
+    "electron": "45.3.2",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "com.triangleos.llm.desktop",
+    "productName": "Triangle LLM",
+    "artifactName": "triangle-llm-desktop-${os}-${arch}.${ext}",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.cjs",
+      "models.js",
+      "config.json",
+      "renderer/**",
+      "build/icon.png",
+      "package.json",
+      "!node_modules/@node-llama-cpp/*cuda*/**"
+    ],
+    "asarUnpack": [
+      "node_modules/node-llama-cpp/**",
+      "node_modules/@node-llama-cpp/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "identity": null
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Utility"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "TriangleOS",
+        "repo": "trialllm",
+        "releaseType": "prerelease"
+      }
+    ]
+  }
+}
