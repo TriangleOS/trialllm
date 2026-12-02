@@ -1,6 +1,6 @@
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Image, Pressable, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { AuthProvider, useAuth } from "./src/auth/AuthProvider";
 import ChatScreen from "./src/screens/ChatScreen";
@@ -30,9 +30,13 @@ function Root() {
   );
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
+      <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border }}>
+        <Image source={require("./assets/logo.png")} style={{ width: 32, height: 32, marginRight: 10 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700" }}>Triangle LLM</Text>
+      </View>
       <View style={{ flexDirection: "row" }}>
-        <Tab id="device" label="On this phone" />
-        <Tab id="server" label="Triangle server" />
+        <Tab id="device" label="Offline" />
+        <Tab id="server" label="Online" />
       </View>
       <View style={{ flex: 1 }}>{tab === "device" ? <DeviceScreen /> : <ServerTab />}</View>
     </View>

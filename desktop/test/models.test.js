@@ -1,15 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { deviceModels, safeFileName, systemPrompt, triangleModel } from "../models.js";
+import { deviceModels, OPEN_MODEL_CREDITS, safeFileName, systemPrompt, triangleModel } from "../models.js";
 
 test("stand-ins only when no Triangle GGUF is configured", () => {
   const list = deviceModels({});
   assert.ok(list.length >= 2);
   assert.ok(list.every((m) => m.id !== "triangle-llm"));
   for (const m of list) {
-    assert.match(m.note, /Stand-in/);
-    assert.match(m.note, /Alibaba/);
-    assert.match(systemPrompt(m), /You are not Triangle LLM/);
+    assert.doesNotMatch(m.name + m.note, /Qwen|Alibaba/);
+    assert.match(systemPrompt(m), /not Triangle LLM itself/);
   }
 });
 
@@ -18,7 +17,8 @@ test("Triangle LLM is first when configured, and credits Qwen3", () => {
   assert.equal(list[0].id, "triangle-llm");
   assert.equal(list[0].approxMb, 2500);
   assert.match(list[0].url, /^https:\/\/huggingface\.co\/TriangleOS\/triangle-llm-v1-gguf\/resolve\/main\//);
-  assert.match(list[0].note, /Qwen3/);
+  assert.match(systemPrompt(list[0]), /fine-tuned from Qwen3/);
+  assert.match(OPEN_MODEL_CREDITS, /Apache-2\.0/);
 });
 
 test("unsafe repo or file names are ignored", () => {

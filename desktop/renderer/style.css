@@ -1,11 +1,12 @@
 :root {
-  --bg: #0b1f2a;
-  --panel: #12303f;
-  --line: #24495c;
-  --text: #e8f1f5;
-  --muted: #9db6c3;
-  --accent: #2f9be0;
-  --user: #1d5f86;
+  /* triangleos.com colours */
+  --bg: #080a0c;
+  --panel: #0f1115;
+  --line: #1e2529;
+  --text: #d1dbe0;
+  --muted: #7d8b98;
+  --accent: #25aff4;
+  --user: #094caa;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -24,7 +25,7 @@ header .sub { margin: 0; color: var(--muted); font-size: 13px; }
 header button { margin-left: auto; }
 button {
   border: 0; border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer;
-  background: var(--accent); color: #fff;
+  background: var(--accent); color: #04121c; font-weight: 600;
 }
 button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
 button:disabled { opacity: .5; cursor: default; }

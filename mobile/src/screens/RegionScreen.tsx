@@ -98,6 +98,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", gap: 12, marginTop: 24 },
   button: { backgroundColor: colors.accent, paddingVertical: 12, paddingHorizontal: 18, borderRadius: 8 },
   secondary: { backgroundColor: colors.panel },
-  buttonText: { color: "#fff", fontWeight: "600" },
+  buttonText: { color: "#04121c", fontWeight: "700" },
   danger: { color: colors.error, textDecorationLine: "underline" },
 });

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { DeviceChat, download, isDownloaded, remove, type Download, type Turn } from "../ondevice/engine";
-import { deviceModels, type DeviceModel } from "../ondevice/models";
+import { deviceModels, OPEN_MODEL_CREDITS, type DeviceModel } from "../ondevice/models";
 import { colors } from "../theme";
 
 const MODELS = deviceModels();
@@ -47,7 +47,7 @@ export default function DeviceScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.root}>
-      <Text style={styles.title}>Run on this phone</Text>
+      <Text style={styles.title}>Chat offline</Text>
       <Text style={styles.body}>
         Download a model once (Wi-Fi recommended). After that it answers with no internet, no account and no server:
         your messages stay on this phone.
@@ -79,7 +79,8 @@ export default function DeviceScreen() {
         );
       })}
       {error && <Text style={styles.error}>{error}</Text>}
-      <Text style={styles.small}>Small models make mistakes. Check anything important.</Text>
+      <Text style={styles.small}>Answers can be wrong. Check anything important.</Text>
+      <Text style={styles.small}>{OPEN_MODEL_CREDITS}</Text>
     </ScrollView>
   );
 }
@@ -112,7 +113,7 @@ function DeviceChatView({ chat, onClose }: { chat: DeviceChat; onClose: () => vo
   const shown = busy ? [...messages, { role: "assistant" as const, content: draft || "…" }] : messages;
   return (
     <KeyboardAvoidingView style={styles.chat} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <Pressable onPress={onClose} disabled={busy}><Text style={styles.link}>‹ Models · {chat.model.name}</Text></Pressable>
+      <Pressable onPress={onClose} disabled={busy}><Text style={styles.link}>‹ Back</Text></Pressable>
       <FlatList
         data={shown}
         keyExtractor={(_, i) => String(i)}
@@ -125,7 +126,7 @@ function DeviceChatView({ chat, onClose }: { chat: DeviceChat; onClose: () => vo
       {error && <Text style={styles.error}>{error}</Text>}
       {busy && <Pressable onPress={() => chat.stop()} style={styles.row}><Text style={styles.link}>Stop</Text></Pressable>}
       <View style={styles.inputRow}>
-        <TextInput style={styles.input} value={input} onChangeText={setInput} placeholder="Ask, offline…"
+        <TextInput style={styles.input} value={input} onChangeText={setInput} placeholder="Message Triangle LLM"
           placeholderTextColor={colors.muted} multiline editable={!busy} maxLength={4000} />
         <Pressable style={styles.send} onPress={send} disabled={busy} accessibilityRole="button">
           <Text style={styles.buttonText}>Send</Text>
@@ -141,20 +142,20 @@ const styles = StyleSheet.create({
   chat: { flex: 1, padding: 12, backgroundColor: colors.bg },
   title: { color: colors.text, fontSize: 22, fontWeight: "700", marginBottom: 8 },
   body: { color: colors.text, marginBottom: 12 },
-  card: { backgroundColor: colors.panel, borderRadius: 10, padding: 12, marginBottom: 10 },
+  card: { backgroundColor: colors.panel, borderRadius: 10, padding: 12, marginBottom: 10, borderWidth: 1, borderColor: colors.border },
   name: { color: colors.text, fontWeight: "600", marginBottom: 4 },
   note: { color: colors.muted, fontSize: 12, marginBottom: 6 },
   row: { flexDirection: "row", alignItems: "center", paddingVertical: 4 },
   button: { backgroundColor: colors.accent, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 8, alignSelf: "flex-start" },
-  buttonText: { color: "#fff", fontWeight: "600" },
+  buttonText: { color: "#04121c", fontWeight: "700" },
   link: { color: colors.muted, paddingVertical: 4 },
   error: { color: colors.error, marginVertical: 6 },
   small: { color: colors.muted, fontSize: 10, marginTop: 8, textAlign: "center" },
   bubble: { padding: 10, borderRadius: 10, marginVertical: 4, maxWidth: "85%" },
   user: { alignSelf: "flex-end", backgroundColor: colors.user },
-  assistant: { alignSelf: "flex-start", backgroundColor: colors.panel },
+  assistant: { alignSelf: "flex-start", backgroundColor: colors.panel, borderWidth: 1, borderColor: colors.border },
   text: { color: colors.text },
   inputRow: { flexDirection: "row", marginTop: 8 },
-  input: { flex: 1, backgroundColor: colors.panel, color: colors.text, padding: 10, borderRadius: 8, maxHeight: 120 },
+  input: { flex: 1, backgroundColor: colors.panel, color: colors.text, padding: 10, borderRadius: 8, maxHeight: 120, borderWidth: 1, borderColor: colors.border },
   send: { marginLeft: 8, backgroundColor: colors.accent, paddingHorizontal: 16, justifyContent: "center", borderRadius: 8 },
 });

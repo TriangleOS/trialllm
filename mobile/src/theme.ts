@@ -1,10 +1,13 @@
+/** Colours from triangleos.com (src/index.css on the main site): near-black navy with TriangleOS blue. */
 export const colors = {
-  bg: "#0b1f2a",
-  panel: "#162e3a",
-  text: "#e6f4ef",
-  muted: "#6ea8a0",
-  accent: "#2aa27e",
-  user: "#1f6f5c",
-  region: "#9fe3c2",
-  error: "#ff8a8a",
+  bg: "#080a0c",
+  panel: "#0f1115",
+  border: "#1e2529",
+  text: "#d1dbe0",
+  muted: "#7d8b98",
+  accent: "#25aff4",
+  accentDeep: "#094caa",
+  user: "#094caa",
+  region: "#7fd3ff",
+  error: "#ff6b81",
 };
