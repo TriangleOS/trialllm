@@ -82,9 +82,7 @@
           ]
         }
       ],
-      "category": "Utility",
-      "desktopName": "triangle-llm.desktop",
-      "syncDesktopName": true
+      "category": "Utility"
     },
     "publish": [
       {
