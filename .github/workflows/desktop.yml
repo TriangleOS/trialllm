@@ -1,0 +1,73 @@
+# Builds the Triangle LLM desktop app for Windows, macOS (Apple silicon) and Linux on GitHub's free runners
+# (public repo: no cost). No code-signing certificates, so Windows SmartScreen and macOS Gatekeeper warn on
+# first open. Pull requests get the installers as workflow artifacts; pushes to main also publish them as
+# the "desktop-latest" pre-release with fixed download links.
+name: desktop
+on:
+  pull_request:
+    paths: ["desktop/**", ".github/workflows/desktop.yml"]
+  push:
+    branches: [main]
+    paths: ["desktop/**", ".github/workflows/desktop.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: desktop
+    env:
+      # Public values only: they ship inside the app. Set these repository variables once Triangle LLM v1's
+      # GGUF is published (same ones the phone app uses); until then the app offers labelled Qwen3 stand-ins.
+      TRIANGLE_GGUF_REPO: ${{ vars.TRIANGLE_GGUF_REPO }}
+      TRIANGLE_GGUF_FILE: ${{ vars.TRIANGLE_GGUF_FILE }}
+      TRIANGLE_GGUF_MB: ${{ vars.TRIANGLE_GGUF_MB }}
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist
+      - name: Collect installers
+        shell: bash
+        run: |
+          mkdir -p ../out
+          find dist -maxdepth 1 -type f \( -name '*.exe' -o -name '*.dmg' -o -name '*.AppImage' \) -exec cp {} ../out/ \;
+          ls -lh ../out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: triangle-llm-desktop-${{ matrix.os }}
+          path: out/*
+          retention-days: 30
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          ls -lh out
+          gh release delete desktop-latest --yes --cleanup-tag || true
+          gh release create desktop-latest out/* --prerelease --target "${{ github.sha }}" \
+            --title "Triangle LLM desktop test build" \
+            --notes "Test build from ${{ github.sha }}. Not code-signed: Windows may show 'Windows protected your PC' (More info, Run anyway); on a Mac, right-click the app and choose Open the first time. The app downloads a model once and then runs fully offline."
