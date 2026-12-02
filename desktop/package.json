@@ -5,6 +5,11 @@
   "description": "Triangle LLM desktop app by TriangleOS: chat with a model that runs on your own computer.",
   "author": "Finsec Associates Limited, trading as TriangleOS",
   "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TriangleOS/trialllm.git",
+    "directory": "desktop"
+  },
   "private": true,
   "type": "module",
   "main": "main.js",
@@ -24,7 +29,10 @@
     "appId": "com.triangleos.llm.desktop",
     "productName": "Triangle LLM",
     "artifactName": "triangle-llm-desktop-${os}-${arch}.${ext}",
-    "directories": { "buildResources": "build", "output": "dist" },
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
     "files": [
       "main.js",
       "preload.cjs",
@@ -35,14 +43,56 @@
       "package.json",
       "!node_modules/@node-llama-cpp/*cuda*/**"
     ],
-    "asarUnpack": ["node_modules/node-llama-cpp/**", "node_modules/@node-llama-cpp/**"],
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "asarUnpack": [
+      "node_modules/node-llama-cpp/**",
+      "node_modules/@node-llama-cpp/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
     "mac": {
-      "target": [{ "target": "dmg", "arch": ["arm64"] }],
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
       "category": "public.app-category.productivity",
       "identity": null
     },
-    "linux": { "target": [{ "target": "AppImage", "arch": ["x64"] }], "category": "Utility" }
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Utility",
+      "desktopName": "triangle-llm.desktop",
+      "syncDesktopName": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "TriangleOS",
+        "repo": "trialllm",
+        "releaseType": "prerelease"
+      }
+    ]
   }
 }
