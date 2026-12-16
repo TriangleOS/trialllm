@@ -24,7 +24,7 @@ Cloudflare Pages/Workers is an edge API and static-site runtime; it is **not a G
 - `model/train.py`: next-byte training from a local corpus. Refuses to run without a matching corpus manifest (`model/manifest.py`, `model/corpus-manifest.example.json`); holds out the corpus tail for evaluation.
 - `model/serve.py`: private FastAPI inference prototype with service-token and region checks.
 - `model/PROPRIETARY_MODEL_PROGRAM.md`: data rights, training, evaluation, legal and release gates.
-- `integrations/`: drop-in clients for Supabase-based portals (`lovable/`), other portals and React Native helpers.
+- `integrations/`: drop-in clients for Supabase-based portals (`supabase-web/`), other portals and React Native helpers.
 - `tests/`: Vitest for the gateway and SDK, pytest for the model, manifest and inference service.
 - `LICENSE-NOTICE.md`: what is TriangleOS code, what is third-party, and what is not used.
 
@@ -85,7 +85,7 @@ The included inference prototype is not a hardened production service. Add reque
 
 ## Existing web app
 
-Copy or adapt `integrations/lovable/triangleApi.ts` in the existing Lovable project and use the authenticated user's access token. Set the API base URL to the configured API hostname. Do not send region selection as an authorization control and do not put model-service secrets in frontend variables. Preserve the existing website and UI; this repository does not replace it.
+Copy or adapt `integrations/supabase-web/triangleApi.ts` in the existing web portal and use the authenticated user's access token. Set the API base URL to the configured API hostname. Do not send region selection as an authorization control and do not put model-service secrets in frontend variables. Preserve the existing website and UI; this repository does not replace it.
 
 ## Legal/technical release gates
 

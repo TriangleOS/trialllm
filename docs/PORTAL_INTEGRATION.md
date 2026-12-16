@@ -37,7 +37,7 @@ Client-supplied `model`, region, URL, service token, or provider keys are not ac
 
 ## Client packages
 
-- `integrations/lovable/triangleApi.ts` — existing Lovable website; adapt `getAccessToken` to its actual login SDK and preserve current UI.
+- `integrations/supabase-web/triangleApi.ts` — existing web portal; adapt `getAccessToken` to its actual login SDK and preserve current UI.
 - `integrations/portals/triangleClient.ts` — shared browser client pattern for other authorized Triangle portals.
 - `integrations/mobile/triangleApi.ts` — React Native adapter pattern; wire authentication tokens to secure Keychain/Keystore storage and integrate the call with the existing mobile app's provider/chat flow. This standalone helper is not a full app integration and doesn't replace AnythingLLM's device registration/workspace contracts.
 

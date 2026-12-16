@@ -1,6 +1,6 @@
 # Claude Code handoff — shared Triangle API, not a model ownership claim
 
-Repo: `TriangleOS/trialllm`. Existing website: https://trianglellm.lovable.app. Existing model hostname: `llm.triangleos.com` (verify the current Cloudflare account/project before changing DNS or build settings).
+Repo: `TriangleOS/trialllm`. Existing website: https://llm.triangleos.com. Existing model hostname: `llm.triangleos.com` (verify the current Cloudflare account/project before changing DNS or build settings).
 
 Read `README.md`, `docs/PORTAL_INTEGRATION.md`, `cloudflare/pages/DEPLOYMENT.md`, and `model/PROPRIETARY_MODEL_PROGRAM.md` first.
 
@@ -20,7 +20,7 @@ Do not call the current randomly initialized tiny byte model a usable LLM. Do no
 - Implement the published routes: `/v1/region`, `/v1/models`, `/v1/chat/completions`. Validate bodies and reject client-selected regions, upstream URLs, model service credentials and unknown fields. Keep stream behavior explicit until model token streaming exists.
 - Add robust distributed rate limiting/quotas using approved Cloudflare controls, response size/time bounds, safe errors, request IDs, dependency timeout, and privacy-preserving metrics. Do not log prompts or outputs.
 - Review Cloudflare Pages outbound access to inference origin; constrain origin, use TLS and workload identity/mTLS or equivalent, and make the service non-public. A shared token is prototype-grade only.
-- Wire `integrations/lovable/triangleApi.ts` into the actual Lovable auth session; wire `integrations/portals/triangleClient.ts` into other approved web portals and `integrations/mobile/triangleApi.ts` into React Native auth/chat. Do not claim the helper is a complete native app integration. Test device securely stored refresh tokens, logout/revoke, region mismatch, cancel, offline and unavailability.
+- Wire `integrations/supabase-web/triangleApi.ts` into the actual Supabase auth session; wire `integrations/portals/triangleClient.ts` into other approved web portals and `integrations/mobile/triangleApi.ts` into React Native auth/chat. Do not claim the helper is a complete native app integration. Test device securely stored refresh tokens, logout/revoke, region mismatch, cancel, offline and unavailability.
 - Add automated tests for auth/JWKS errors, missing region claim, region mismatch, client override attempts, origin allowlist, request validation, model timeout/error, no cross-region fallback and mobile adapter behavior.
 - Train only with Triangle-controlled and documented authorized data. Implement corpus-manifest validation, split-safe preprocessing, reproducible configs, held-out regional-language evaluation, memorization checks, safety/privacy evaluation, checkpoint signing, artifact access control and rollback. Keep datasets/checkpoints out of Git.
 - Update deployment docs with exact Pages project settings only after verifying them. Do not invent configured Cloudflare IDs, secrets, model host or identity settings.
