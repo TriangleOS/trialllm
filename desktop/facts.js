@@ -19,7 +19,8 @@ TriangleOS sites (status as shown on triangleos.com/ecosystem):
 - finance.triangleos.com, Triangle Finance (beta): market information with AI summaries. No lending, credit or financial advice; business finance is planned.
 - chain.triangleos.com, Triangle Chain (research): tamper-evident audit trails for AI actions. Not a live blockchain. Tried Tokens are a test token on a public testnet with no value; nothing is issued, sold or invested.
 - triangleos.com/recursive-ai, Recursive AI (in development): HarnessForge refines AI agent instructions in tested rounds; pilot access on request.
-- Planned, not available: Triangle Browser (triangleos.com/browser-automation), Triangle Government, Triangle Patents, Triangle Tenders (triangleos.com/government, /patents, /tenders).
+- browser.triangleos.com, Triangle Browser (beta): an agent rules builder: write which sites an AI agent may visit, which actions need approval, and a time limit; it runs only in your browser and exports JSON. AI-assisted browsing is planned; agent payments are research only, with no cards, wallets or payments.
+- Planned, not available: Triangle Government, Triangle Patents, Triangle Tenders (triangleos.com/government, /patents, /tenders).
 Business apps run by TriangleOS:
 - Lawbooks (lawbooks.io, live): general legal information and drafts for a qualified lawyer to review. Not legal advice.
 - Metarial (metarial.xyz, live): Meta ads workspace on the customer's own Meta ad account; never holds ad budget. Other ad platforms get set-up guides only. Siteworks (web.metarial.xyz) builds preview websites for local businesses.
