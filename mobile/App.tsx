@@ -4,6 +4,7 @@ import { ActivityIndicator, Image, Pressable, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { AuthProvider, useAuth } from "./src/auth/AuthProvider";
 import ChatScreen from "./src/screens/ChatScreen";
+import AboutScreen from "./src/screens/AboutScreen";
 import DeviceScreen from "./src/screens/DeviceScreen";
 import RegionScreen from "./src/screens/RegionScreen";
 import SignInScreen from "./src/screens/SignInScreen";
@@ -22,6 +23,8 @@ function ServerTab() {
 /** "On this phone" works with no account. "Triangle server" uses llm.triangleos.com and needs sign-in. */
 function Root() {
   const [tab, setTab] = useState<"device" | "server">("device");
+  const [about, setAbout] = useState(false);
+  if (about) return <AboutScreen onBack={() => setAbout(false)} />;
   const Tab = ({ id, label }: { id: "device" | "server"; label: string }) => (
     <Pressable onPress={() => setTab(id)} accessibilityRole="tab" accessibilityState={{ selected: tab === id }}
       style={{ flex: 1, padding: 10, borderBottomWidth: 2, borderBottomColor: tab === id ? colors.accent : "transparent" }}>
@@ -38,7 +41,7 @@ function Root() {
         <Tab id="device" label="Offline" />
         <Tab id="server" label="Online" />
       </View>
-      <View style={{ flex: 1 }}>{tab === "device" ? <DeviceScreen /> : <ServerTab />}</View>
+      <View style={{ flex: 1 }}>{tab === "device" ? <DeviceScreen onAbout={() => setAbout(true)} /> : <ServerTab />}</View>
     </View>
   );
 }

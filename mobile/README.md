@@ -51,6 +51,10 @@ Checked here with `npx tsc --noEmit` and `npx expo export --platform android` (t
 - Sign in with Apple is shown on iOS (Apple requires it next to Google sign-in). Enable the Apple provider in Supabase once the Apple Developer account exists.
 - In-app account deletion calls `POST /v1/account/delete` (needs the Pages secrets `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`). Accounts are shared by all TriangleOS apps and the app says so before deleting.
 - `eas.json`: `preview` builds an installable Android APK; `production` builds store bundles and submits Android to the internal testing track as a draft.
-- Listing text, data declarations and review notes: `store/listing.md`. Icons in `assets/` use the TriangleOS logo (white background; adaptive icon foreground sits inside the 66% safe zone).
+- Listing text, data declarations and review notes: `store/listing.md`. Icons in `assets/` come from the TriangleOS logo (`triangleos-logo-source.png`, transparent; adaptive icon foreground sits inside the 66% safe zone); `wordmark.png` is the TriangleOS wordmark on the About page.
+
+## Branding and licence notices
+
+The main screens show only TriangleOS names: offline models are "Fast" and "Smarter", with no model, vendor or host names (`tests/mobile/models.test.ts` checks this). The open-source notices that MIT, BSD and Apache-2.0 require are on **About and licences** (link at the bottom of the Offline screen). `scripts/gen-licences.mjs` builds that list from the bundle's source map plus the native libraries; CI regenerates it before every APK build. Google sign-in keeps Google's name on its button, as Google's sign-in rules require.
 
 Publishing costs money (Apple USD 99 a year, Google Play USD 25 once), so nothing is enrolled or submitted.

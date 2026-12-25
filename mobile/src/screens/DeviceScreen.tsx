@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, FlatList, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { DeviceChat, download, isDownloaded, remove, type Download, type Turn } from "../ondevice/engine";
-import { deviceModels, OPEN_MODEL_CREDITS, type DeviceModel } from "../ondevice/models";
+import { deviceModels, type DeviceModel } from "../ondevice/models";
 import { colors } from "../theme";
 
 const MODELS = deviceModels();
 
 /** Pick, download and load a model that runs entirely on this phone. No account needed. */
-export default function DeviceScreen() {
+export default function DeviceScreen({ onAbout }: { onAbout: () => void }) {
   const [have, setHave] = useState<Record<string, boolean>>({});
   const [progress, setProgress] = useState<{ id: string; fraction: number; phase: "download" | "load" } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -34,7 +34,7 @@ export default function DeviceScreen() {
     setError(null);
     setProgress({ id: m.id, fraction: 0, phase: "load" });
     try { setChat(await DeviceChat.load(m, (fraction) => setProgress({ id: m.id, fraction, phase: "load" }))); }
-    catch (e) { setError(e instanceof Error ? `Couldn't start the model: ${e.message}` : "Couldn't start the model. The phone may not have enough memory."); }
+    catch { setError("Couldn't start the model. The phone may not have enough free memory: close other apps or try Fast."); }
     finally { setProgress(null); }
   }
 
@@ -47,6 +47,7 @@ export default function DeviceScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.root}>
+      <Image source={require("../../assets/logo.png")} style={styles.hero} resizeMode="contain" accessibilityLabel="TriangleOS" />
       <Text style={styles.title}>Chat offline</Text>
       <Text style={styles.body}>
         Download a model once (Wi-Fi recommended). After that it answers with no internet, no account and no server:
@@ -80,7 +81,7 @@ export default function DeviceScreen() {
       })}
       {error && <Text style={styles.error}>{error}</Text>}
       <Text style={styles.small}>Answers can be wrong. Check anything important.</Text>
-      <Text style={styles.small}>{OPEN_MODEL_CREDITS}</Text>
+      <Pressable onPress={onAbout} accessibilityRole="button"><Text style={[styles.small, styles.about]}>About and licences</Text></Pressable>
     </ScrollView>
   );
 }
@@ -140,6 +141,8 @@ function DeviceChatView({ chat, onClose }: { chat: DeviceChat; onClose: () => vo
 const styles = StyleSheet.create({
   root: { padding: 16, backgroundColor: colors.bg },
   chat: { flex: 1, padding: 12, backgroundColor: colors.bg },
+  hero: { width: 120, height: 120, alignSelf: "center", marginTop: 8, marginBottom: 16 },
+  about: { textDecorationLine: "underline", paddingVertical: 8 },
   title: { color: colors.text, fontSize: 22, fontWeight: "700", marginBottom: 8 },
   body: { color: colors.text, marginBottom: 12 },
   card: { backgroundColor: colors.panel, borderRadius: 10, padding: 12, marginBottom: 10, borderWidth: 1, borderColor: colors.border },

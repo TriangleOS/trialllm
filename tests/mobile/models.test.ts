@@ -32,3 +32,22 @@ describe("on-device model list", () => {
     expect(trimHistory([{ content: "y".repeat(9000) }], 3000).length).toBe(1);
   });
 });
+
+describe("app branding", () => {
+  const fs = require("node:fs") as typeof import("node:fs");
+  const path = require("node:path") as typeof import("node:path");
+  const mobile = path.join(__dirname, "../../mobile");
+  const screens = ["App.tsx", ...fs.readdirSync(path.join(mobile, "src/screens")).filter((f: string) => f !== "AboutScreen.tsx").map((f: string) => `src/screens/${f}`)];
+
+  it("shows no model or vendor names on the main screens", () => {
+    const shown = screens.map((f) => fs.readFileSync(path.join(mobile, f), "utf8")).join("\n")
+      + deviceModels({}).map((m) => `${m.name} ${m.note}`).join("\n");
+    expect(shown).not.toMatch(/qwen|alibaba|unsloth|hugging ?face|llama\.cpp|supabase|cloudflare|gemini/i);
+  });
+
+  it("keeps the open-source notices the licences require on the About page", () => {
+    const notices: { name: string; licence: string }[] = JSON.parse(fs.readFileSync(path.join(mobile, "src/about/licences.generated.json"), "utf8"));
+    const names = notices.map((n) => n.name).join("\n");
+    for (const needed of ["llama.rn", "react-native", "llama.cpp", "Qwen3", "@supabase/supabase-js"]) expect(names).toContain(needed);
+  });
+});
