@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { TRIANGLE_FACTS } from "../../cloudflare/pages/lib/facts";
 import { deviceModels, STAND_IN_MODELS, systemPrompt, triangleModel, trimHistory } from "../../mobile/src/ondevice/models";
 
 describe("on-device model list", () => {
@@ -57,18 +58,19 @@ describe("TriangleOS facts", () => {
   const path = require("node:path") as typeof import("node:path");
   const read = (f: string) => fs.readFileSync(path.join(__dirname, "../..", f), "utf8");
 
-  it("are the same for the phone and the online gateway", () => {
+  it("are the shared facts file, the same for phone, desktop and the online gateway", () => {
+    const shared = read("docs/triangleos-facts.md").trim();
+    expect(TRIANGLE_FACTS).toBe(shared);
     expect(read("mobile/src/facts.ts")).toBe(read("cloudflare/pages/lib/facts.ts"));
-    const text = (f: string) => read(f).match(/TRIANGLE_FACTS = (`[\s\S]*?`);/)?.[1];
-    expect(text("desktop/facts.js")).toBe(text("cloudflare/pages/lib/facts.ts"));
+    expect(read("desktop/facts.js")).toBe(read("cloudflare/pages/lib/facts.ts"));
   });
 
   it("say what TriangleOS and Triangle LLM are, and point to triangleos.com", () => {
     const prompt = systemPrompt(STAND_IN_MODELS[0]);
     expect(prompt).toContain("TriangleOS was created as an AI-powered ecosystem");
-    expect(prompt).toContain("developed as part of the TriangleOS ecosystem");
-    expect(prompt).toContain("https://triangleos.com");
-    expect(prompt).toContain("not owned by Triangle LLM");
+    expect(prompt).toContain("Triangle LLM was developed as part of the TriangleOS ecosystem");
+    expect(prompt).toContain("do not own TriangleOS");
+    expect(prompt).toContain("triangleos.com");
     expect(prompt).toContain("TriangleOS did not build you");
   });
 });
