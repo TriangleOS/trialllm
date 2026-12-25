@@ -1,8 +1,8 @@
 /**
  * Models the app can download and run on the phone (llama.cpp GGUF files).
  *
- * The app shows these by size only ("Fast", "Smarter"); credits for the open models are on the About line
- * (OPEN_MODEL_CREDITS), as their Apache-2.0 licence asks. Until Triangle LLM v1's GGUF is published, the app runs the
+ * The app shows these by size only ("Fast", "Smarter"); their Apache-2.0 credit is on the About and licences page
+ * (src/about/licences.generated.json). Until Triangle LLM v1's GGUF is published, the app runs the
  * same stand-in models as llm.triangleos.com/device: Qwen3 0.6B and 1.7B (Alibaba, Apache-2.0),
  * 4-bit quantised by Unsloth. When EXPO_PUBLIC_TRIANGLE_GGUF_REPO and EXPO_PUBLIC_TRIANGLE_GGUF_FILE
  * are set at build time, Triangle LLM is added to the list and becomes the default.
@@ -86,5 +86,3 @@ export function trimHistory<T extends { content: string }>(messages: T[], maxCha
   return out;
 }
 
-/** Shown once, small, under the model list: the open models' licence credit. */
-export const OPEN_MODEL_CREDITS = "Offline models: open Qwen3 models (Apache-2.0), quantised by Unsloth.";

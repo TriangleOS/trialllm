@@ -1,5 +1,5 @@
 import * as AppleAuthentication from "expo-apple-authentication";
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { useAuth } from "../auth/AuthProvider";
 import { colors } from "../theme";
 
@@ -7,6 +7,7 @@ export default function SignInScreen() {
   const { signInWithGoogle, signInWithApple, appleAvailable, loading, error } = useAuth();
   return (
     <View style={styles.root}>
+      <Image source={require("../../assets/logo.png")} style={styles.logo} resizeMode="contain" accessibilityLabel="TriangleOS" />
       <Text style={styles.title}>Triangle LLM</Text>
       <Text style={styles.body}>Sign in with your TriangleOS account.</Text>
       {loading ? <ActivityIndicator /> : (
@@ -33,6 +34,7 @@ export default function SignInScreen() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, justifyContent: "center", padding: 24, backgroundColor: colors.bg },
+  logo: { width: 96, height: 96, marginBottom: 16 },
   title: { color: colors.text, fontSize: 28, fontWeight: "700", marginBottom: 8 },
   body: { color: colors.muted, marginBottom: 24 },
   apple: { height: 48, marginBottom: 12 },
