@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from "jose";
 import { verifyAccessToken } from "../../cloudflare/pages/lib/auth";
 import { validateChatBody } from "../../cloudflare/pages/lib/validate";
+import { TRIANGLE_FACTS } from "../../cloudflare/pages/lib/facts";
 import { onRequestGet as region } from "../../cloudflare/pages/functions/v1/region";
 import { onRequestGet as models } from "../../cloudflare/pages/functions/v1/models";
 import { onRequestPost as chat } from "../../cloudflare/pages/functions/v1/chat/completions";
@@ -153,7 +154,12 @@ describe("chat proxy", () => {
     const headers = init.headers as Record<string, string>;
     expect(headers.Authorization).toBe("Bearer service-token-service-token-service-token");
     expect(headers["X-Triangle-Region"]).toBe("uk-1");
-    expect(JSON.parse(init.body as string)).toEqual({ ...body, model: "triangle-from-scratch-research-v1", stream: false });
+    expect(JSON.parse(init.body as string)).toEqual({
+      ...body,
+      messages: [{ role: "system", content: TRIANGLE_FACTS }, ...body.messages],
+      model: "triangle-from-scratch-research-v1",
+      stream: false,
+    });
   });
 
   it("never forwards the user's JWT upstream", async () => {

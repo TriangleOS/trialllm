@@ -37,6 +37,7 @@
       "main.js",
       "preload.cjs",
       "models.js",
+      "facts.js",
       "config.json",
       "renderer/**",
       "build/icon.png",

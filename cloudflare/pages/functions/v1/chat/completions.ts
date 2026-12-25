@@ -1,4 +1,5 @@
 import { DEFAULT_MODEL_ID, type GatewayData, type GatewayEnv } from "../../../lib/env";
+import { TRIANGLE_FACTS } from "../../../lib/facts";
 import { LIMITS, validateChatBody } from "../../../lib/validate";
 
 export const UPSTREAM_TIMEOUT_MS = 120_000;
@@ -50,7 +51,13 @@ export const onRequestPost: PagesFunction<GatewayEnv, string, GatewayData> = asy
           : {}),
       },
       // Only validated fields are forwarded; model and region come from deployment config.
-      body: JSON.stringify({ ...result.body, model: env.TRIANGLE_PUBLIC_MODEL_ID || DEFAULT_MODEL_ID, stream: false }),
+      // TriangleOS facts go first so every answer about TriangleOS starts from the same checked text.
+      body: JSON.stringify({
+        ...result.body,
+        messages: [{ role: "system", content: TRIANGLE_FACTS }, ...result.body.messages],
+        model: env.TRIANGLE_PUBLIC_MODEL_ID || DEFAULT_MODEL_ID,
+        stream: false,
+      }),
       signal: aborter.signal,
       redirect: "error",
     });

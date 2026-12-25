@@ -61,7 +61,7 @@ export class DeviceChat {
 
   static async load(m: DeviceModel, onProgress?: (fraction: number) => void): Promise<DeviceChat> {
     const ctx = await initLlama(
-      { model: modelPath(m), n_ctx: 4096, n_gpu_layers: 99, use_mlock: false },
+      { model: modelPath(m), n_ctx: 6144, n_gpu_layers: 99, use_mlock: false },
       (p) => onProgress?.(p / 100),
     );
     return new DeviceChat(ctx, m);
