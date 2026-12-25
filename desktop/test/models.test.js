@@ -8,7 +8,7 @@ test("stand-ins only when no Triangle GGUF is configured", () => {
   assert.ok(list.every((m) => m.id !== "triangle-llm"));
   for (const m of list) {
     assert.doesNotMatch(m.name + m.note, /Qwen|Alibaba/);
-    assert.match(systemPrompt(m), /not Triangle LLM itself/);
+    assert.match(systemPrompt(m), /not Triangle LLM, and TriangleOS did not build you/);
   }
 });
 

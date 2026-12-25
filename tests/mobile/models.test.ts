@@ -21,7 +21,7 @@ describe("on-device model list", () => {
   });
 
   it("never lets a stand-in claim to be Triangle LLM", () => {
-    for (const m of STAND_IN_MODELS) expect(systemPrompt(m)).toContain("not Triangle LLM itself");
+    for (const m of STAND_IN_MODELS) expect(systemPrompt(m)).toContain("You are a general open model, not Triangle LLM");
   });
 
   it("keeps the newest turns within the character budget", () => {
@@ -49,5 +49,26 @@ describe("app branding", () => {
     const notices: { name: string; licence: string }[] = JSON.parse(fs.readFileSync(path.join(mobile, "src/about/licences.generated.json"), "utf8"));
     const names = notices.map((n) => n.name).join("\n");
     for (const needed of ["llama.rn", "react-native", "llama.cpp", "Qwen3", "@supabase/supabase-js"]) expect(names).toContain(needed);
+  });
+});
+
+describe("TriangleOS facts", () => {
+  const fs = require("node:fs") as typeof import("node:fs");
+  const path = require("node:path") as typeof import("node:path");
+  const read = (f: string) => fs.readFileSync(path.join(__dirname, "../..", f), "utf8");
+
+  it("are the same for the phone and the online gateway", () => {
+    expect(read("mobile/src/facts.ts")).toBe(read("cloudflare/pages/lib/facts.ts"));
+    const text = (f: string) => read(f).match(/TRIANGLE_FACTS = (`[\s\S]*?`);/)?.[1];
+    expect(text("desktop/facts.js")).toBe(text("cloudflare/pages/lib/facts.ts"));
+  });
+
+  it("say what TriangleOS and Triangle LLM are, and point to triangleos.com", () => {
+    const prompt = systemPrompt(STAND_IN_MODELS[0]);
+    expect(prompt).toContain("TriangleOS was created as an AI-powered ecosystem");
+    expect(prompt).toContain("developed as part of the TriangleOS ecosystem");
+    expect(prompt).toContain("https://triangleos.com");
+    expect(prompt).toContain("not owned by Triangle LLM");
+    expect(prompt).toContain("TriangleOS did not build you");
   });
 });

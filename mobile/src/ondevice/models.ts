@@ -1,3 +1,4 @@
+import { TRIANGLE_FACTS } from "../facts";
 /**
  * Models the app can download and run on the phone (llama.cpp GGUF files).
  *
@@ -69,9 +70,9 @@ export function deviceModels(env?: Record<string, string | undefined>): DeviceMo
 /** Short system prompt. Only says what is true about this mode. */
 export function systemPrompt(model: DeviceModel): string {
   const who = model.id === "triangle-llm"
-    ? "You are Triangle LLM, a small model by TriangleOS (fine-tuned from Qwen3), running on the user's phone."
-    : "You are the offline assistant in the Triangle LLM app by TriangleOS, running on the user's phone. You are an open model, not Triangle LLM itself.";
-  return `${who} Answer briefly and plainly. If you don't know something, say so instead of guessing. Never invent facts, figures, people or quotes.`;
+    ? "You are Triangle LLM, a small model developed as part of the TriangleOS ecosystem (fine-tuned from Qwen3), running on the user's phone."
+    : "You are the offline assistant in an app made by TriangleOS, running on the user's phone. You are a general open model, not Triangle LLM, and TriangleOS did not build you.";
+  return `${who} Answer briefly and plainly. If you don't know something, say so instead of guessing. Never invent facts, figures, people or quotes.\n\n${TRIANGLE_FACTS}`;
 }
 
 /** Keep the conversation inside the small context window: newest turns win. */
