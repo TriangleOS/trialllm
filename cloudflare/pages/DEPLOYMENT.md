@@ -9,13 +9,13 @@ Portal or mobile app --(user's Supabase token)--> llm.triangleos.com/v1/* (Pages
 
 The browser token is never forwarded to the model host, and callers cannot choose the model, region or upstream URL.
 
-## 1. Sign-in (Supabase, shared project `kvpnvqmgxbqxfwqdrrmm`)
+## 1. Sign-in (Supabase, shared project `ahwhftuddpuvhuutstey`)
 
 There is no separate identity server. The gateway checks the same Supabase access tokens every portal already uses:
 
-- `OIDC_ISSUER=https://kvpnvqmgxbqxfwqdrrmm.supabase.co/auth/v1`, `OIDC_AUDIENCE=authenticated`.
+- `OIDC_ISSUER=https://ahwhftuddpuvhuutstey.supabase.co/auth/v1`, `OIDC_AUDIENCE=authenticated`.
 - If the project uses asymmetric JWT signing keys (Supabase dashboard, Settings, JWT Keys), set
-  `OIDC_JWKS_URL=https://kvpnvqmgxbqxfwqdrrmm.supabase.co/auth/v1/.well-known/jwks.json`.
+  `OIDC_JWKS_URL=https://ahwhftuddpuvhuutstey.supabase.co/auth/v1/.well-known/jwks.json`.
   If it still uses the legacy shared secret, leave `OIDC_JWKS_URL` unset and save the JWT secret as the Pages **secret** `SUPABASE_JWT_SECRET`.
 - Region access comes from `app_metadata.triangle_region_id`, which only the service role can write (users cannot edit it).
   Give a user access in the SQL Editor, then they sign out and in again:

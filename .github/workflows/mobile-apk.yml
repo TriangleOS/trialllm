@@ -21,8 +21,8 @@ jobs:
     env:
       # Public values only: they are compiled into the app.
       EXPO_PUBLIC_TRIANGLE_API_URL: https://llm.triangleos.com
-      EXPO_PUBLIC_SUPABASE_URL: https://kvpnvqmgxbqxfwqdrrmm.supabase.co
-      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_bm-L3FrxW9afbW5DzAOrXQ_1nvuxQ7H
+      EXPO_PUBLIC_SUPABASE_URL: https://ahwhftuddpuvhuutstey.supabase.co
+      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_94_9Is8OKb7ucT9QejPs5g_7yFeREgn
       # Set these repository variables once Triangle LLM v1's GGUF is published; until then the app offers Qwen3 stand-ins.
       EXPO_PUBLIC_TRIANGLE_GGUF_REPO: ${{ vars.TRIANGLE_GGUF_REPO }}
       EXPO_PUBLIC_TRIANGLE_GGUF_FILE: ${{ vars.TRIANGLE_GGUF_FILE }}
