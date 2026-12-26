@@ -32,7 +32,7 @@ Do not call the current randomly initialized tiny byte model a usable LLM. Do no
 
 ## Project facts (TriangleOS)
 
-- Sign-in is the shared Supabase project `kvpnvqmgxbqxfwqdrrmm`; there is no separate OIDC server. Region access is `app_metadata.triangle_region_id`.
+- Sign-in is the shared Supabase project `ahwhftuddpuvhuutstey`; there is no separate OIDC server. Region access is `app_metadata.triangle_region_id`.
 - The model host is the existing IONOS VPS (System 2) behind an outbound-only Cloudflare Tunnel. Do not add paid hosts.
 - Only Claude Pro is paid. Warn before anything that can cost money (GPU hosts, app store accounts, EAS builds, paid Cloudflare plans).
 
