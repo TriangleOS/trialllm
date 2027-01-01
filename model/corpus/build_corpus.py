@@ -3,9 +3,9 @@
     python build_corpus.py --out /kaggle/working/corpus
 
 What is taken, and what is left out on purpose:
-- Wikipedia (CC BY-SA 4.0): articles from the Nov 2023 dump in English and five African languages. Every
+- Wikipedia (CC BY-SA 4.0): articles from the Nov 2023 dump, mostly English plus 15 major world languages. Every
   article is listed in ATTRIBUTION.tsv. Share-alike may reach the model: counsel must sign off first.
-- Project Gutenberg: only books whose every named author and translator died 71 or more years ago, so they are
+- Project Gutenberg (all languages, English first): only books whose every named author and translator died 71 or more years ago, so they are
   out of copyright in the UK, not just the US. Gutenberg's header, footer and name are removed, as its
   trademark terms require for reuse.
 - archive.org: only texts uploaded before 30 Nov 2022 (before ChatGPT) that are marked public domain, CC0,
@@ -35,7 +35,7 @@ from pathlib import Path
 
 UA = "TriangleOS-corpus/1.0 (hq@triangleos.com)"
 WIKI_DUMP = "20231101"
-WIKI_LANGS = {"en": 150, "yo": 40, "ha": 40, "zu": 20, "sw": 60, "ig": 20}  # MB cap per language
+WIKI_LANGS = {"en": 600, **{l: 40 for l in ("fr", "es", "de", "pt", "it", "nl", "ru", "pl", "tr", "ar", "hi", "zh", "ja", "ko", "id")}}  # MB each
 AI_TELLS = re.compile(r"as an ai (language )?model|as a large language model|i hope this helps|certainly! here", re.I)
 CC_OK = re.compile(r"creativecommons\.org/(publicdomain/(zero|mark)|licenses/by(-sa)?)/[\d.]+/?$", re.I)
 OWN_SITES = ["triangleos.com"]
@@ -92,8 +92,9 @@ def strip_gutenberg(text: str) -> str | None:
 def gutenberg(cap_mb: int, year: int, max_books: int, out, log) -> dict:
     cat = get("https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv").decode("utf-8")
     rows = [r for r in csv.DictReader(io.StringIO(cat))
-            if r["Type"] == "Text" and r["Language"] == "en" and uk_public_domain(r["Authors"], year)]
-    log(f"gutenberg: {len(rows)} English books out of copyright in the UK")
+            if r["Type"] == "Text" and uk_public_domain(r["Authors"], year)]
+    rows.sort(key=lambda r: r["Language"] != "en")  # English first, then the rest
+    log(f"gutenberg: {len(rows)} books out of copyright in the UK")
     n = size = 0
     for r in rows[:max_books]:
         try:
@@ -133,7 +134,7 @@ def wikipedia(langs: dict, out, log) -> dict:
 # --- archive.org ---------------------------------------------------------------------------------
 
 def archive_org(cap_mb: int, max_items: int, out, log) -> dict:
-    q = ("mediatype:texts AND language:(English OR eng) AND addeddate:[1990-01-01 TO 2022-11-30] AND "
+    q = ("mediatype:texts AND addeddate:[1990-01-01 TO 2022-11-30] AND "
          "licenseurl:(*creativecommons.org/publicdomain* OR *creativecommons.org/licenses/by/* OR *creativecommons.org/licenses/by-sa/*)")
     url = "https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(
         {"q": q, "fl[]": ["identifier", "title", "licenseurl", "creator"], "rows": max_items, "output": "json"}, doseq=True)
@@ -234,8 +235,8 @@ def manifest(out: Path, stats: dict, today: str) -> dict:
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--out", required=True)
-    p.add_argument("--gutenberg-mb", type=int, default=150)
-    p.add_argument("--gutenberg-books", type=int, default=600)
+    p.add_argument("--gutenberg-mb", type=int, default=400)
+    p.add_argument("--gutenberg-books", type=int, default=1500)
     p.add_argument("--archive-mb", type=int, default=30)
     p.add_argument("--archive-items", type=int, default=300)
     p.add_argument("--skip", default="", help="comma list: wikipedia,gutenberg,archive,wayback")
