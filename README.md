@@ -19,6 +19,7 @@ Cloudflare Pages/Workers is an edge API and static-site runtime; it is **not a G
 - `cloudflare/pages/DEPLOYMENT.md`: step-by-step deployment, using the shared Supabase sign-in and the existing IONOS VPS.
 - `sdk/`: typed TypeScript client (`createTriangleClient`, `streamChat`, `parseSSE`) for web portals and the mobile app.
 - `mobile/`: Expo app written from scratch (Google sign-in via Supabase, region screen, chat, Keychain/Keystore session storage).
+- `model/corpus/build_corpus.py`: builds a corpus from Wikipedia, Project Gutenberg and archive.org under UK copyright rules, with a manifest that needs a human sign-off.
 - `infra/`: Docker Compose for the VPS: inference container on an internal network plus an outbound-only Cloudflare Tunnel.
 - `model/triangle_model.py`: original small decoder-only Transformer, random initialization.
 - `model/train.py`: next-byte training from a local corpus. Refuses to run without a matching corpus manifest (`model/manifest.py`, `model/corpus-manifest.example.json`); holds out the corpus tail for evaluation.

@@ -11,7 +11,7 @@ import json
 import re
 from pathlib import Path
 
-RIGHTS_BASES = {"owned", "licensed", "consented", "commissioned"}
+RIGHTS_BASES = {"owned", "licensed", "consented", "commissioned", "public_domain", "open_licence"}
 
 
 class ManifestError(ValueError):
